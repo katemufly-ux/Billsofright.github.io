@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Article III - Section 1</title>
+
+<style>
+
+html, body {
+  margin:0;
+  padding:0;
+  font-family: Arial, sans-serif;
+  background: black; /* Black Theme */
+  color: white;
+  overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  background: rgba(0,0,0,0.9);
+  padding:15px;
+  text-align:center;
+  font-weight:bold;
+  border-bottom:2px solid #00aaff;
+  z-index:1000;
+  color:white;
+}
+
+header .author{
+  display:block;
+  font-size:16px;
+  color:#00aaff;
+  margin-top:5px;
+}
+
+/* SECTION */
+
+section{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+/* CONTENT BOX */
+
+.content{
+  max-width:900px;
+  padding:25px;
+  background: rgba(0,0,0,0.7);
+  border-radius:15px;
+  border:1px solid #00aaff;
+  box-shadow:0 0 25px #00aaff;
+
+  opacity:0;
+  transform:translateY(50px);
+  transition:1s;
+}
+
+section.active .content{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.content h2{
+  font-size:32px;
+  color:#00aaff;
+  text-shadow:0 0 10px #00aaff;
+}
+
+.content p{
+  font-size:18px;
+  line-height:1.5;
+  margin-bottom:10px;
+}
+
+.date{
+  font-size:16px;
+  color:#ffaa00;
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  padding:20px;
+  border-top:2px solid #00aaff;
+  font-size:18px;
+  color:#00aaff;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+⚠ DISCLAIMER: For educational purposes only – Article III, Section 1
+<span class="author">by 10-Malang</span>
+</header>
+
+<section>
+
+<div class="content">
+
+<h2>Section 1</h2>
+
+<p>
+No person shall be deprived of life, liberty, or property without due process of law,
+nor shall any person be denied the equal protection of the laws.
+</p>
+
+<div class="date">
+Published / Enacted: February 2, 1987
+</div>
+
+</div>
+
+</section>
+
+<footer>
+</footer>
+
+<script>
+
+/* Fade Animation */
+
+const section = document.querySelector('section');
+
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('active');
+}else{
+entry.target.classList.remove('active');
+}
+});
+},{threshold:0.5});
+
+observer.observe(section);
+
+</script>
+
+</body>
+</html>
